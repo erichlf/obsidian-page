@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>That Stuff I Found Along the Way</title>
+    <link>https://erichlf.github.io</link>
+    <description></description>
+    <pubDate>Mon, 05 Dec 2022 14:52:37 EST</pubDate>
+    <lastBuildDate>Mon, 05 Dec 2022 14:52:37 EST</lastBuildDate>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <generator>Org-page static site generator (https://github.com/erichlf/org-page)</generator>
+    <item>
+      <title>Raw Chocolate Fudge</title>
+      <link>https://erichlf.github.io/Recipes/Dessert/RawChocolateFudge</link>
+      <description><![CDATA[Raw Chocolate Fudge]]></description>
+      <pubDate>2022-12-05</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Dessert/RawChocolateFudge</guid>
+    </item>
+    <item>
+      <title>Vegan Chocolate Pudding</title>
+      <link>https://erichlf.github.io/Recipes/Dessert/VeganChocolatePudding</link>
+      <description><![CDATA[Easy Vegan Chocolate Pudding]]></description>
+      <pubDate>2022-03-11</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Dessert/VeganChocolatePudding</guid>
+    </item>
+    <item>
+      <title>Fudgy Vegan Brownies</title>
+      <link>https://erichlf.github.io/Recipes/Dessert/Brownies</link>
+      <description><![CDATA[Fudgy Vegan Brownies]]></description>
+      <pubDate>2022-03-10</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Dessert/Brownies</guid>
+    </item>
+    <item>
+      <title>Black Bean Chili</title>
+      <link>https://erichlf.github.io/Recipes/SoupAndSalad/BlackBeanChili</link>
+      <description><![CDATA[Vegetarian Black Bean Chili]]></description>
+      <pubDate>2022-03-10</pubDate>
+      <guid>https://erichlf.github.io/Recipes/SoupAndSalad/BlackBeanChili</guid>
+    </item>
+    <item>
+      <title>Avocado Fries</title>
+      <link>https://erichlf.github.io/Recipes/Appetizers/AvocadoFries</link>
+      <description><![CDATA[Avocado Fries]]></description>
+      <pubDate>2022-03-08</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Appetizers/AvocadoFries</guid>
+    </item>
+    <item>
+      <title>Cauliflower Wings</title>
+      <link>https://erichlf.github.io/Recipes/Appetizers/CauliflowerWings</link>
+      <description><![CDATA[Cauliflower Wings]]></description>
+      <pubDate>2022-03-08</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Appetizers/CauliflowerWings</guid>
+    </item>
+    <item>
+      <title>Curried Cabbage Pillows</title>
+      <link>https://erichlf.github.io/Recipes/Appetizers/CurriedCabbagePillows</link>
+      <description><![CDATA[Curried Cabbage Pillows]]></description>
+      <pubDate>2022-03-08</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Appetizers/CurriedCabbagePillows</guid>
+    </item>
+    <item>
+      <title>Vegan Potato Salad</title>
+      <link>https://erichlf.github.io/Recipes/Appetizers/PotatoSalad</link>
+      <description><![CDATA[Yummy Vegan Potato Salad]]></description>
+      <pubDate>2022-03-08</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Appetizers/PotatoSalad</guid>
+    </item>
+    <item>
+      <title>Raw Corn Chips</title>
+      <link>https://erichlf.github.io/Recipes/Appetizers/RawCornChips</link>
+      <description><![CDATA[Raw Corn Chips]]></description>
+      <pubDate>2022-03-08</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Appetizers/RawCornChips</guid>
+    </item>
+    <item>
+      <title>Raw Falafel</title>
+      <link>https://erichlf.github.io/Recipes/Appetizers/RawFalafel</link>
+      <description><![CDATA[Raw Falafel]]></description>
+      <pubDate>2022-03-08</pubDate>
+      <guid>https://erichlf.github.io/Recipes/Appetizers/RawFalafel</guid>
+    </item>
+  </channel>
+</rss>

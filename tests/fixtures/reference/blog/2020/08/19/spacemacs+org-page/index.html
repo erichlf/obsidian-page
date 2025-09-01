@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <title>spacemacs+org-page - That Stuff I Found Along the Way</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Erich L Foster" />
+    <meta name="description" content="Using org-page and spacemacs" />
+    <meta name="keywords" content="&lt;TODO:insert:your:keywords:here&gt;:" />
+    <link rel="stylesheet" href="/media/css/main.css" type="text/css">
+    <link rel="stylesheet" href="/media/css/prettify.css" type="text/css">
+  </head>
+  <body class="container">
+    <div>
+      <header class="masthead">
+        <h1 class="masthead-title"><a href="/">That Stuff I Found Along the Way</a></h1>
+        <p></p>
+        <ul>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/recipes/">Recipes</a></li>
+          <li><a href="/tags/">Tags</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="https://github.com/erichlf">GitHub</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+        <form method="get" id="searchform" action="//www.google.com/search">
+          <input type="text" class="field" name="q" id="s" placeholder="Search">
+          <input type="hidden" name="as_sitesearch" value="erichlf.github.io">
+        </form>
+      </header>
+    </div>
+
+<div>
+<div class="post">
+<h1>spacemacs+org-page</h1>
+<p>
+Note: I took a good portion of this from <a href="http://adlawren.github.io/blog/2018/05/20/using-org-page-to-publish-to-github-pages-in-spacemacs/">here</a>.
+However, I felt some more details needed to be added.
+</p>
+
+<div id="outline-container-org56cbfa8" class="outline-2">
+<h2 id="org56cbfa8">Installing <a href="https://github.com/erichlf/org-page">org-page</a>:</h2>
+<div class="outline-text-2" id="text-org56cbfa8">
+<p>
+First thing to do is to add org-page to the <code>additional-packages</code> portion of your <code>.spacemacs</code> file
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-listp">(org-page :location (recipe
+                      :fetcher github
+                      :repo "sillykelvin/org-page"
+                      :files ("*.el" "doc" "themes")))
+</pre>
+</div>
+<p>
+Next add the following to the <code>user-config</code> portion of your <code>.spacemacs</code> file
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp">(require 'org-page)
+(setq op/repository-directory "/path/to/your/repo")
+(setq op/site-domain "https://githubuser.github.io")
+(setq op/personal-github-link "https://github.com/githubuser")
+(setq op/site-main-title "TITLE")
+(setq op/site-sub-title "SUBTITLE")
+(setq user-full-name "YOUR NAME")  ;; not org-page specific
+(setq user-mail-address "your@email.com")  ;; not org-page specific
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org3b7478d" class="outline-2">
+<h2 id="org3b7478d">Create Your Repo:</h2>
+<div class="outline-text-2" id="text-org3b7478d">
+<p>
+Create your github.io page using the following <a href="https://docs.github.com/en/github/working-with-github-pages/creating-a-github-pages-site">directions</a>.
+</p>
+
+<p>
+Then run <code>SPC SPC op/new-repository</code> and specify the location you want for your repo.
+This should probably be the same as what you put in your <code>.spacemacs</code> file.
+</p>
+
+<p>
+In this same location you will want to add the remote, which can be done using magit.
+For me the easiest way to do this is through magit-status (<code>SPC g s</code>) and while in
+magit-status type <code>M a</code>. From there you can just follow the prompts to add your remote.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orge557733" class="outline-2">
+<h2 id="orge557733">Create Your First Blog Post:</h2>
+<div class="outline-text-2" id="text-orge557733">
+<p>
+This is as simple as <code>SPC SPC op/new-post</code> and following the prompts.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orgc94448a" class="outline-2">
+<h2 id="orgc94448a">Publish Your Page:</h2>
+<div class="outline-text-2" id="text-orgc94448a">
+<p>
+This should be as simple as <code>SPC SPC op/do-publication</code> and following the prompts,
+which is likely to result in you pushing <code>y n y y</code>.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+    <div>
+      <div class="post-meta">
+        <span title="post date" class="post-info">2020-08-19</span>
+        <span title="last modification date" class="post-info">2020-10-01</span>
+        <span title="tags" class="post-info"><a href="/tags/org-page/">org-page</a>, <a href="/tags/spacemacs/">spacemacs</a>, <a href="/tags/org-mode/">org-mode</a></span>
+        <span title="author" class="post-info">Erich L Foster</span>
+      </div>
+      <section>
+        <h1>Comments</h1>
+        <div id="disqus_thread"></div>
+        <script type="text/javascript">
+          //var disqus_developer = 1;
+          var disqus_identifier = "/blog/2020/08/19/spacemacs+org-page";
+          var disqus_url = "https://erichlf.github.io/blog/2020/08/19/spacemacs+org-page";
+          var disqus_shortname = 'erichfoster';
+          /* * * DON'T EDIT BELOW THIS LINE * * */
+          (function() {
+          var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+          dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+          (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+          })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+        <a href="//disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+      </section>
+      <script src="//code.jquery.com/jquery-latest.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prettify/r298/prettify.js"></script>
+      <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="/media/js/main.js"></script>
+      <div class="footer">
+        <p>Generated by <a href="http://www.gnu.org/software/emacs/">Emacs</a> 29.x (<a href="http://orgmode.org">Org mode</a> 9.x)</p>
+        <p>
+          Copyright &copy; 2012 - <span id="footerYear"></span> <a href="mailto:erichlf AT gmail DOT com">Erich L Foster</a>
+          &nbsp;&nbsp;-&nbsp;&nbsp;
+          Powered by <a href="https://github.com/erichlf/org-page" target="_blank">org-page</a>
+          <script type="text/javascript">document.getElementById("footerYear").innerHTML = (new Date()).getFullYear();</script>
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

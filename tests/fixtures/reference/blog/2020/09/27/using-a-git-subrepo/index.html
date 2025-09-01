@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <title>~git-subrepo~ vs ~git-subtree~ - That Stuff I Found Along the Way</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Erich L Foster" />
+    <meta name="description" content="Simplifying ~git~ workflow using a ~git-subrepo~" />
+    <meta name="keywords" content="git, subrepo, subtree, submodule, org-page" />
+    <link rel="stylesheet" href="/media/css/main.css" type="text/css">
+    <link rel="stylesheet" href="/media/css/prettify.css" type="text/css">
+  </head>
+  <body class="container">
+    <div>
+      <header class="masthead">
+        <h1 class="masthead-title"><a href="/">That Stuff I Found Along the Way</a></h1>
+        <p></p>
+        <ul>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/recipes/">Recipes</a></li>
+          <li><a href="/tags/">Tags</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="https://github.com/erichlf">GitHub</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+        <form method="get" id="searchform" action="//www.google.com/search">
+          <input type="text" class="field" name="q" id="s" placeholder="Search">
+          <input type="hidden" name="as_sitesearch" value="erichlf.github.io">
+        </form>
+      </header>
+    </div>
+
+<div>
+<div class="post">
+<h1>~git-subrepo~ vs ~git-subtree~</h1>
+
+<div id="outline-container-org5d0f60b" class="outline-2">
+<h2 id="org5d0f60b">Some Background</h2>
+<div class="outline-text-2" id="text-org5d0f60b">
+<p>
+If you look into the menu above you will see that I have shared my recipes. I have had a <code>git</code> repo of my
+recipes for quite a while and when I decided to start a blog I thought this would be a good place to share
+those recipes. However, my blog is a separate repo from my recipes, so the question arose, "how should I
+sync these repos and get them to work together?" Well, my experience with doing such things has always been
+limited to submodules, except when I was working at Sandia National Labs, where subtrees were used. In that
+case someone else always took care of the details for that subtree, so I didn't really know how they worked.
+Anyway, I decided on using a submodule, since that is what I am use to.
+</p>
+
+<p>
+After getting all my recipes converted to org files (<code>org-page</code> converts org files to html) and then adding
+my recipes as a submodule to my pages repo I noticed that while there was a link for recipes in the menu
+that link sent me to nowhere. After some reading I discovered that <code>org-page</code> determines what to publish by
+looking at <code>git-diff</code>. Well, when you use a submodule the files associates with that submodule is not known
+to the main repo. All the main repo sees is a commit hash in the submodule.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org8257693" class="outline-2">
+<h2 id="org8257693">How do we solve this problem?</h2>
+<div class="outline-text-2" id="text-org8257693">
+<p>
+We have two options to solve this problem:
+</p>
+<ol class="org-ol">
+<li><code>git-subtree</code></li>
+<li><code>git-subrepo</code></li>
+</ol>
+
+<p>
+Now I am not going to discuss all the short comings of any of these methods. I am just going to explain my
+reasoning for choosing the method I chose. To do this I will go through the process of setting things up in
+both tools and then I think it should become clear why one might want to choose a <code>git-subrepo</code> over a
+<code>git-subtree</code>. For anyone with experience in <code>git-submodules</code> I believe the demonstration of <code>git-subrepo</code>
+will also convince you why you might want to use a <code>git-subrepo</code> over a <code>git-submodule</code>.
+</p>
+
+<p>
+This is not going to be an exhaustive explanation of how the <code>git-subtree</code> or <code>git-subrepo</code> works. I am
+going to setup things up as if I was setting up my blog and my recipes. I am going to assume that the blog
+repo and the recipe repo are already set up and we can just begin from there.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orga12b170" class="outline-2">
+<h2 id="orga12b170">Comparing <code>git-subtree</code> and <code>git-subrepo</code></h2>
+<div class="outline-text-2" id="text-orga12b170">
+<p>
+The first order of business is setting up <code>git-subrepo</code>, since it is not an official part of <code>git</code> there
+is some work to be done here. The first part is simply cloning the repo and then the next part is adding
+a <code>source</code> line to your <code>.bashrc</code>.
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git clone https://github.com/ingydotnet/git-subrepo
+echo "source $PWD/git-subrepo/.rc" &gt;&gt; ~/.bashrc
+</pre>
+</div>
+<p>
+Now that <code>git-subrepo</code> is installed we can continue on with the demonstration.
+</p>
+
+<p>
+The location of my recipes will be in the root of my website and so we will want to add the recipes
+subtree or subrepo there.
+</p>
+
+<p>
+To add the subtree we would issue the following command
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git subtree add --prefix recipes git@github.com:erichlf/Recipes.git master --squash
+</pre>
+</div>
+<p>
+The <code>--squash</code> is to make it where the history of <code>recipes</code> doesn't appear in the logs of the current repo.
+Instead, this will simply show up as a simple merge.
+</p>
+
+<p>
+To add the subrep we would issue the following
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git subrepo clone git@github.com:erichlf/Recipes.git recipes
+</pre>
+</div>
+<p>
+So far things are too bad in either <code>git-subtree</code> or <code>git-subrepo</code>, however the <code>git-subtree</code> command is
+already a little more verbose than I would like. To me the <code>git-subrepo</code> command is quite intuitive and is
+quite similar to commands we already know, e.g. <code>git clone</code>.
+</p>
+
+<p>
+Now all my files are visible to the current repo. If something changes in the upstream to the subtree we can
+run the following command to pull in those changes:
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git fetch git@github.com:erichlf/Recipes.git master
+git subtree pull --prefix recipes git@github.com:erichlf/Recipes.git master --squash
+</pre>
+</div>
+<p>
+Wow! that is verbose and quite ugly! Now, we are starting to see the problem with <code>git-subtrees</code>. Who wants
+to type that garbage?
+</p>
+
+<p>
+On the other hand the same task can be accomplished using <code>git-subrepo</code> in the following way:
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git subrepo pull recipes
+</pre>
+</div>
+<p>
+This is so much better than the <code>git-subtree</code> version. Again, this looks vary familiar and is way less
+verbose.
+</p>
+
+<p>
+Now the thing we should also consider here is what the logs look like... The above two actions will look
+as follows using <code>git-subrepo</code>
+</p>
+<blockquote>
+<p>
+50a8fcd git subrepo pull recipes
+002b0ba git subrepo clone git@github.com:erichlf/Recipes.git recipes
+</p>
+</blockquote>
+
+<p>
+On the other hand <code>git-subtree</code> logs will look like a merge
+</p>
+<blockquote>
+<p>
+b80b296 (HEAD -&gt; source) Merge commit 'a4077f7009c770e844fb765bdec9c567628b91e5' into source
+a4077f7 Squashed 'recipes/' changes from 5021cb2..8d40ae7
+2fcc780 Merge commit 'd7831056c1f029473bac95522d18b280fb722be7' as 'recipes'
+d783105 Squashed 'recipes/' content from commit 5021cb2
+</p>
+</blockquote>
+
+<p>
+Now say I make a change to a recipes while in my website repo... In fact, I did this right before writing
+this blog post. I had a problem with how I was adding tags to <code>org-page</code> files. The template in <code>org-page</code>
+states that tags should be separated by ", ", however, tags should actually be surrounded by colons like so
+":tag1:tag2:...:tagN:". Well, I had already converted all my recipes and I had a few blog posts which I had
+already written. To fix the issue I decided to do everything within the repo for my website. No, I didn't
+do this by hand. I simply ran a <code>sed</code> one-liner to change all org files. But now all these changes are in
+the website repo and not the recipes repo. So how do we get those changes to be seen by the recipes repo?
+</p>
+
+<p>
+First we just add and commit all changes like you would normally do. For me I want to commit all changes so
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git commit -am "Fix Tags"
+</pre>
+</div>
+<p>
+Now that the changes have been committed to the main repo we need to push those changes to the recipes repo.
+To do this in <code>git-subtree</code> we run
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git subtree push --prefix recipes git@github.com:erichlf/Recipes.git master
+</pre>
+</div>
+<p>
+while using <code>git-subrep</code> is
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">git subrepo push recipes
+</pre>
+</div>
+<p>
+Once again the <code>git-subtree</code> is much more verbose and can be quite annoying to type out.
+</p>
+
+<p>
+As for the logs the <code>git-subtree</code> logs are quite simple and don't really tell the whole story. In the main
+the log simply has the commit we made in our main repo and there is no indication that those changes were
+pushed to the recipes repo.
+</p>
+<blockquote>
+<p>
+6ea8c9f (HEAD -&gt; source) Fix Tags
+</p>
+</blockquote>
+
+<p>
+On the other hand <code>git-subrepo</code> is a bit more verbose in this instance. We see the commit to the main
+branch and one extra commit telling us that commit was pushed to the recipes repo.
+</p>
+<blockquote>
+<p>
+8b5a5c4 (HEAD -&gt; source) git subrepo push recipes
+580f0f4 Fix Tags
+</p>
+</blockquote>
+<p>
+and in the recipes repo there is no difference between the two methods:
+</p>
+<blockquote>
+<p>
+5021cb2 (master) Fix Tags
+</p>
+</blockquote>
+
+<p>
+But what the heck is in that commit for the push to the recipes repo?
+</p>
+<blockquote>
+<p>
+diff --git a/recipes/.gitrepo b/recipes/.gitrepo
+index 5844cb2..0cccb6a 100644
+--- a/recipes/.gitrepo
+<del>+</del> b/recipes/.gitrepo
+@@ -6,7 +6,7 @@
+ [subrepo]
+        remote = git@github.com:erichlf/Recipes.git
+        branch = master
+</p>
+<ul class="org-ul">
+<li>commit = 64c15f2076fe8b866b9a61a2f40d801946428857</li>
+<li>parent = 002b0ba072a92067ecec940563584c6a8f310fbb</li>
+<li>commit = 5021cb204abd271718021aed8b942d397a3364b5</li>
+<li>parent = 580f0f4d498198278385b22a24cec84ae856a7b2
+method = merge
+cmdver = 0.4.1</li>
+</ul>
+</blockquote>
+<p>
+Apparently, there is a <code>.gitrepo</code> file that tracks commits within your subrepo and this file is what
+gets changed when you push to the subrepo.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org98a4b6b" class="outline-2">
+<h2 id="org98a4b6b">Conclusions</h2>
+<div class="outline-text-2" id="text-org98a4b6b">
+<p>
+For me this was an easy decision... <code>git-subrepo</code> was more intuitive and simpler. I like less verbosity
+when typing out commands and more verbosity in the push commits. It is nice to know when something has
+been pushed upstream. I am sure there are people that will disagree and well isn't it nice to have
+choices.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+    <div>
+      <div class="post-meta">
+        <span title="post date" class="post-info">2020-09-27</span>
+        <span title="last modification date" class="post-info">2020-09-28</span>
+        <span title="tags" class="post-info"><a href="/tags/git/">git</a>, <a href="/tags/git-subrepo/">git-subrepo</a>, <a href="/tags/git-submodule/">git-submodule</a>, <a href="/tags/git-tree/">git-tree</a>, <a href="/tags/org-page/">org-page</a></span>
+        <span title="author" class="post-info">Erich L Foster</span>
+      </div>
+      <section>
+        <h1>Comments</h1>
+        <div id="disqus_thread"></div>
+        <script type="text/javascript">
+          //var disqus_developer = 1;
+          var disqus_identifier = "/blog/2020/09/27/using-a-git-subrepo";
+          var disqus_url = "https://erichlf.github.io/blog/2020/09/27/using-a-git-subrepo";
+          var disqus_shortname = 'erichfoster';
+          /* * * DON'T EDIT BELOW THIS LINE * * */
+          (function() {
+          var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+          dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+          (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+          })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+        <a href="//disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+      </section>
+      <script src="//code.jquery.com/jquery-latest.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prettify/r298/prettify.js"></script>
+      <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="/media/js/main.js"></script>
+      <div class="footer">
+        <p>Generated by <a href="http://www.gnu.org/software/emacs/">Emacs</a> 29.x (<a href="http://orgmode.org">Org mode</a> 9.x)</p>
+        <p>
+          Copyright &copy; 2012 - <span id="footerYear"></span> <a href="mailto:">Erich L Foster</a>
+          &nbsp;&nbsp;-&nbsp;&nbsp;
+          Powered by <a href="https://github.com/erichlf/org-page" target="_blank">org-page</a>
+          <script type="text/javascript">document.getElementById("footerYear").innerHTML = (new Date()).getFullYear();</script>
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>
