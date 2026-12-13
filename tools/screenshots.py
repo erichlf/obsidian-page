@@ -43,10 +43,13 @@ HIDE = """() => {
 BLOCK = ("**/*disqus*", "**/*mathjax*", "**/*google*")
 
 
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args) -> None:
+        pass
+
+
 def serve(directory: Path, port: int) -> http.server.ThreadingHTTPServer:
-    handler = functools.partial(
-        http.server.SimpleHTTPRequestHandler, directory=str(directory)
-    )
+    handler = functools.partial(QuietHandler, directory=str(directory))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
@@ -78,7 +81,16 @@ def main() -> int:
         serve(args.reference, 8101)
         serve(out, 8102)
 
-        targets = args.only or pages(args.reference)
+        if args.only:
+            targets = args.only
+        else:
+            # Skip reference pages that publishing prunes, such as the old
+            # split tag pages. They would just compare against a 404.
+            targets = [
+                path
+                for path in pages(args.reference)
+                if (out / path.strip("/") / "index.html").exists()
+            ]
         failures = []
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
@@ -108,10 +120,9 @@ def main() -> int:
                     failures.append((path, f"size {old.size} != {new.size}"))
                     continue
                 diff = ImageChops.difference(old, new)
+                pixels = getattr(diff, "get_flattened_data", diff.getdata)()
                 changed = sum(
-                    1
-                    for pixel in diff.getdata()
-                    if max(pixel) > args.tolerance
+                    1 for pixel in pixels if max(pixel) > args.tolerance
                 )
                 if changed > args.max_px:
                     failures.append((path, f"{changed} px differ"))

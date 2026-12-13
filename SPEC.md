@@ -216,7 +216,8 @@ to the tool repo is enough to upgrade.
   is absent.
 - Playwright screenshot tests render reference and generated pages at
   1280x900 and compare pixels with a small threshold. They are development-only
-  and abort disqus, mathjax, and google requests.
+  and abort disqus, mathjax, and google requests. Reference pages that
+  publishing prunes are skipped.
 - Mask `span[title="last modification date"]` in screenshots, because
   `updated` is intentionally backfilled with first-added dates.
 - Also hide the footer, so the tool name does not count as a diff.
