@@ -194,10 +194,11 @@ Frontmatter contract:
 - The site workflow runs on pushes to `source` and on manual dispatch.
 - It installs the tool from the default branch:
   `pip install "obsidian-page @ git+https://github.com/erichlf/org-page.python.git"`.
-- It runs `obsidian-page publish --push` with `permissions: contents: write`.
+- It checks out the `source` branch explicitly, then runs
+  `obsidian-page publish --push` with `permissions: contents: write`.
 - It does not run visual tests and does not block on them.
-- The workflow file must exist on both `source` and `main`. Manual dispatch
-  requires it on the default branch.
+- The workflow file exists on both `source` and `main`. Because the job
+  checks out `source`, dispatch works from either branch.
 - Local publishing stays available for emergencies.
 - No PyPI release. The site workflow installs the default branch, so a push
 to the tool repo is enough to upgrade.

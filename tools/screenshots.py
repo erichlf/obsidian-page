@@ -4,6 +4,10 @@
 Development-only: needs Playwright and its Chromium browser. The footer and
 the last-modification span are hidden because they intentionally differ, then
 the remaining pixels must match within a small tolerance.
+
+The reference is the 2022 site, so pages whose text was edited since then
+still fail. Use ``--only`` while working on a page, and treat diffs on pages
+changed in the vault as expected.
 """
 
 from __future__ import annotations

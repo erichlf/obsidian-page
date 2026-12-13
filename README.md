@@ -166,6 +166,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: source
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -177,8 +178,9 @@ jobs:
           obsidian-page publish --push
 ```
 
-The workflow file must exist on both the source branch and the HTML branch so
-manual dispatch works from the default branch.
+The job always checks out `source`, so manual dispatch works even when the
+selected branch is the HTML branch. The workflow file is kept on both branches
+so it can be dispatched from the default branch.
 
 ## Migration from org-page
 
@@ -208,4 +210,6 @@ uv run python tools/screenshots.py --only /   # one page
 ```
 
 The script hides the footer and the last-modification date, because those
-intentionally differ from the old org-page output.
+intentionally differ from the old org-page output. The reference is the 2022
+site, so pages edited in the vault since then still differ; use `--only` while
+working on one page.
