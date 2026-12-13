@@ -30,7 +30,11 @@ def rss(site: Site, limit: int = 10) -> str:
     config = site.config
     domain = config.domain.rstrip("/")
     tz = ZoneInfo(config.timezone)
-    items = [page for page in site.pages if page.date]
+    items = [
+        page
+        for page in site.pages
+        if page.date and page.category not in ("index", "about")
+    ]
     items = sort_posts(items)
     # Use the newest post instead of the current clock so builds are
     # reproducible and publishing only commits real changes.

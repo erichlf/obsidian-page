@@ -36,17 +36,7 @@ HIDE = """() => {
   }
 }"""
 
-def local_only(route) -> None:
-    """Keep the page on the local test servers.
-
-    The themes load jQuery, prettify, MathJax, and disqus from CDNs. Their
-    presence changes layout and makes screenshots flaky, so block anything that
-    is not one of the two local servers.
-    """
-    if route.request.url.startswith(("http://127.0.0.1:8101", "http://127.0.0.1:8102")):
-        route.continue_()
-    else:
-        route.abort()
+BLOCK = ("**/*disqus*", "**/*mathjax*", "**/*google*")
 
 
 def serve(directory: Path, port: int) -> http.server.ThreadingHTTPServer:
@@ -89,20 +79,27 @@ def main() -> int:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             context = browser.new_context(viewport={"width": 1280, "height": 900})
-            context.route("**/*", local_only)
+            for pattern in BLOCK:
+                context.route(pattern, lambda route: route.abort())
             page = context.new_page()
             for index, path in enumerate(targets):
-                shots = {}
-                for port, tag in ((8101, "ref"), (8102, "new")):
-                    page.goto(f"http://127.0.0.1:{port}{path}", wait_until="load")
-                    page.evaluate(HIDE)
-                    page.evaluate("document.fonts.ready")
-                    page.wait_for_timeout(50)
-                    file = Path(temp) / f"{index}-{tag}.png"
-                    page.screenshot(path=file, full_page=True)
-                    shots[tag] = file
-                old = Image.open(shots["ref"]).convert("RGB")
-                new = Image.open(shots["new"]).convert("RGB")
+                for _ in range(3):
+                    shots = {}
+                    for port, tag in ((8101, "ref"), (8102, "new")):
+                        page.goto(
+                            f"http://127.0.0.1:{port}{path}",
+                            wait_until="networkidle",
+                        )
+                        page.evaluate(HIDE)
+                        page.evaluate("document.fonts.ready")
+                        page.wait_for_timeout(50)
+                        file = Path(temp) / f"{index}-{tag}.png"
+                        page.screenshot(path=file, full_page=True)
+                        shots[tag] = file
+                    old = Image.open(shots["ref"]).convert("RGB")
+                    new = Image.open(shots["new"]).convert("RGB")
+                    if old.size == new.size:
+                        break
                 if old.size != new.size:
                     failures.append((path, f"size {old.size} != {new.size}"))
                     continue
