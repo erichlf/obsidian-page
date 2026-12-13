@@ -45,6 +45,17 @@ def test_category_index_sorted_newest_first(vault: Path) -> None:
     assert [page.title for page in model.by_category["recipes"]] == ["Soup"]
 
 
+def test_page_context_matches_org_meta(vault: Path) -> None:
+    model = site(vault)
+    pages = {page.title: page for page in model.pages}
+    about = model.page_context(pages["About"])
+    soup = model.page_context(pages["Soup"])
+    assert about["tag-links"] == "N/A"
+    assert '<a href="/tags/vegan/">vegan</a>' in soup["tag-links"]
+    assert soup["disqus-id"] == "/recipes/soup"
+    assert soup["disqus-url"] == "https://example.test/recipes/soup"
+
+
 def test_about_renders_toc_with_section_numbers(vault: Path) -> None:
     pages = {page.title: page for page in site(vault).pages}
     about = pages["About"]

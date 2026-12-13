@@ -331,16 +331,19 @@ class Site:
                 "keywords": page.keywords,
                 "date": page.date,
                 "mod-date": page.updated,
+                # org-page renders "N/A" when a page has no tags.
                 "tag-links": ", ".join(
                     f'<a href="/tags/{tag_slug(tag)}/">{html.escape(tag)}</a>'
                     for tag in page.tags
-                ),
+                )
+                or "N/A",
                 "show-meta": category.show_meta,
                 "show-comment": category.show_comment,
                 "disqus-comment": bool(config.disqus),
                 "disqus-shortname": config.disqus,
+                # Match org-page's thread URL, which dropped the trailing slash.
                 "disqus-id": page.permalink.rstrip("/"),
-                "disqus-url": config.domain.rstrip("/") + page.permalink,
+                "disqus-url": config.domain.rstrip("/") + page.permalink.rstrip("/"),
                 "duoshuo-comment": bool(config.duoshuo),
                 "duoshuo-shortname": config.duoshuo,
                 "hashover-comment": config.hashover,

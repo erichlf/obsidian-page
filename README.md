@@ -171,7 +171,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "obsidian-page @ git+https://github.com/erichlf/org-page.python.git"
-      - run: obsidian-page publish --push
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          obsidian-page publish --push
 ```
 
 The workflow file must exist on both the source branch and the HTML branch so
