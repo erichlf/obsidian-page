@@ -125,8 +125,6 @@ def cmd_new(args) -> int:
         f"permalink: {permalink}",
         "---",
         "",
-        f"# {args.title}",
-        "",
         "",
     ]
     filename.write_text("\n".join(lines))
