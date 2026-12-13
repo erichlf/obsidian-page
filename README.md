@@ -8,7 +8,7 @@ pandoc, or Node at runtime.
 ## Install
 
 ```sh
-pip install "obsidian-page @ git+https://github.com/erichlf/org-page.python.git"
+pip install "obsidian-page @ git+https://github.com/erichlf/obsidian-page.git"
 ```
 
 Python 3.11 or newer is required. For local development:
@@ -171,7 +171,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "obsidian-page @ git+https://github.com/erichlf/org-page.python.git"
+      - run: pip install "obsidian-page @ git+https://github.com/erichlf/obsidian-page.git"
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

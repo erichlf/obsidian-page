@@ -1,7 +1,7 @@
 # obsidian-page spec
 
 Written 2026-12-13. This file is the source of truth for the rewrite of
-`~/workspace/org-page.python` as `obsidian-page`. It replaces `README.org`,
+`~/workspace/obsidian-page` as `obsidian-page`. It replaces `README.org`,
 which describes the old org-input plan.
 
 ## Goal
@@ -19,7 +19,7 @@ A vault of markdown files produces the content currently in the site repo's
 Snapshot from 2026-12-13, before the rewrite. Kept so later sessions can see
 what the old code and vault looked like.
 
-Tool repo, `~/workspace/org-page.python`:
+Tool repo, `~/workspace/obsidian-page`:
 
 - `orgpage.py`, 1232 lines, a regex prototype. It renders headings as
   `<h1>*</h1>`, ignores `#+OPTIONS`, keeps tag colons in URLs, emits literal
@@ -193,7 +193,7 @@ Frontmatter contract:
 
 - The site workflow runs on pushes to `source` and on manual dispatch.
 - It installs the tool from the default branch:
-  `pip install "obsidian-page @ git+https://github.com/erichlf/org-page.python.git"`.
+  `pip install "obsidian-page @ git+https://github.com/erichlf/obsidian-page.git"`.
 - It checks out the `source` branch explicitly, then runs
   `obsidian-page publish --push` with `permissions: contents: write`.
 - It does not run visual tests and does not block on them.
@@ -329,9 +329,9 @@ obsidian-page new-site PATH
 2. All six org-page themes are copied into the new repo, including `kd_mdo`.
 3. `new-site` writes the output `README`; normal publishes never touch it.
 4. RSS uses the configured timezone, defaulting to US Eastern.
-5. The old `orgpage.py` is deleted. The package and project are named
-   `obsidian-page`; the GitHub repository URL may stay `org-page.python` or be
-   renamed, and GitHub redirects the old URL either way.
+5. The old `orgpage.py` is deleted. The package, project, and GitHub
+   repository are named `obsidian-page`; GitHub redirects the old
+   `org-page.python` URL.
 6. No PyPI release.
 7. Emacs `id="org10a1953"` anchors are replaced by slug ids. Nothing links to
    the old ids.
