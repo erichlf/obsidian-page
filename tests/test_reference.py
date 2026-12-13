@@ -76,4 +76,6 @@ def test_reference_tag_index_order(tmp_path: Path) -> None:
 
     old = names((REFERENCE / "tags" / "index.html").read_text())
     new = names(tag_html)
-    assert old == new
+    # New posts can add tags, which the index prepends. The tags in the
+    # reference must keep their org-page relative order.
+    assert [name for name in new if name in set(old)] == old
