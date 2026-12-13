@@ -34,6 +34,24 @@
     <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
     <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
     {{/disqus-comment}}
+    {{#giscus-comment}}
+    <script src="https://giscus.app/client.js"
+            data-repo="{{giscus-repo}}"
+            data-repo-id="{{giscus-repo-id}}"
+            data-category="{{giscus-category}}"
+            data-category-id="{{giscus-category-id}}"
+            data-mapping="{{giscus-mapping}}"
+            data-strict="{{giscus-strict}}"
+            data-reactions-enabled="{{giscus-reactions-enabled}}"
+            data-emit-metadata="{{giscus-emit-metadata}}"
+            data-input-position="{{giscus-input-position}}"
+            data-theme="{{giscus-theme}}"
+            data-lang="{{giscus-lang}}"
+            data-loading="{{giscus-loading}}"
+            crossorigin="anonymous"
+            async>
+    </script>
+    {{/giscus-comment}}
     {{#duoshuo-comment}}
     <div class="ds-thread"></div>
     <script type="text/javascript">

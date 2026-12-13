@@ -73,6 +73,15 @@ def tag_slug(tag: str) -> str:
     return re.sub(r"[^\w-]+", "-", tag.strip().lower()).strip("-") or "tag"
 
 
+def giscus_flag(value, default: str) -> str:
+    """Giscus expects "0"/"1", but TOML users write true/false."""
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    return str(value)
+
+
 class Title(str):
     """A string that also answers to .title inside a mustache section.
 
@@ -323,6 +332,11 @@ class Site:
         site_title = config.title
         page_title = f"{strip_markup(self.md, page.title)} - {site_title}"
         context = self.base_context(page_title)
+        giscus = config.giscus
+        giscus_repo = str(giscus.get("repo", ""))
+        giscus_repo_id = str(giscus.get("repo_id", ""))
+        giscus_category = str(giscus.get("category", ""))
+        giscus_category_id = str(giscus.get("category_id", ""))
         context.update(
             {
                 "title": Title(strip_markup(self.md, page.title)),
@@ -344,6 +358,30 @@ class Site:
                 # Match org-page's thread URL, which dropped the trailing slash.
                 "disqus-id": page.permalink.rstrip("/"),
                 "disqus-url": config.domain.rstrip("/") + page.permalink.rstrip("/"),
+                "giscus-comment": bool(
+                    giscus_repo
+                    and giscus_repo_id
+                    and giscus_category
+                    and giscus_category_id
+                ),
+                "giscus-repo": giscus_repo,
+                "giscus-repo-id": giscus_repo_id,
+                "giscus-category": giscus_category,
+                "giscus-category-id": giscus_category_id,
+                "giscus-mapping": str(giscus.get("mapping", "pathname")),
+                "giscus-strict": giscus_flag(giscus.get("strict"), "0"),
+                "giscus-reactions-enabled": giscus_flag(
+                    giscus.get("reactions_enabled"), "1"
+                ),
+                "giscus-emit-metadata": giscus_flag(
+                    giscus.get("emit_metadata"), "0"
+                ),
+                "giscus-input-position": str(
+                    giscus.get("input_position", "bottom")
+                ),
+                "giscus-theme": str(giscus.get("theme", "preferred_color_scheme")),
+                "giscus-lang": str(giscus.get("lang", "en")),
+                "giscus-loading": str(giscus.get("loading", "lazy")),
                 "duoshuo-comment": bool(config.duoshuo),
                 "duoshuo-shortname": config.duoshuo,
                 "hashover-comment": config.hashover,

@@ -129,6 +129,26 @@ category_index = false
 slug), and `%f` (file name). The bundled themes are `emacs_love`, `kactus`,
 `kd_mdo`, `mdo`, `phaer`, and `wy`.
 
+### Comments
+
+The `mdo`, `kd_mdo`, `kactus`, and `emacs_love` themes support Disqus and
+[giscus](https://giscus.app). Leave `disqus` empty to disable it. For giscus,
+enable Discussions on the repository and install the
+[giscus app](https://github.com/apps/giscus), then add:
+
+```toml
+[comments.giscus]
+repo = "owner/repo"
+repo_id = "R_kgDO..."
+category = "Announcements"
+category_id = "DIC_kwDO..."
+```
+
+`repo_id`, `category`, and `category_id` are required. Optional keys are
+`mapping` (default `pathname`), `strict`, `reactions_enabled`, `emit_metadata`,
+`input_position`, `theme`, `lang`, and `loading`. Get the IDs from
+<https://giscus.app>.
+
 ## Commands
 
 | Command | Purpose |

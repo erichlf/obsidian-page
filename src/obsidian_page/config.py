@@ -41,6 +41,7 @@ class Config:
     assets_dir: str = "assets"
     assets_mode: str = "referenced"
     disqus: str = ""
+    giscus: dict = field(default_factory=dict)
     duoshuo: str = ""
     hashover: bool = False
     google_analytics: str = ""
@@ -94,6 +95,7 @@ def load_config(path: Path) -> Config:
         assets_dir=assets.get("dir", "assets"),
         assets_mode=assets.get("mode", "referenced"),
         disqus=comments.get("disqus", ""),
+        giscus=comments.get("giscus", {}),
         duoshuo=comments.get("duoshuo", ""),
         hashover=bool(comments.get("hashover", False)),
         google_analytics=analytics.get("google", ""),

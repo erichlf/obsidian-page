@@ -155,7 +155,7 @@ Frontmatter contract:
 - Default theme is `mdo`.
 - Generate author pages only when the selected theme has author templates.
   `emacs_love` does; the current site's `mdo` does not.
-- Keep Google Analytics, disqus, duoshuo, and hashover template hooks,
+- Keep Google Analytics, disqus, giscus, duoshuo, and hashover template hooks,
   controlled by config. Leave them empty for the current site.
 - Per-category config mirrors org-page: `uri_template`, `show_meta`,
   `show_comment`, `sort_by`, `category_index`.
@@ -260,6 +260,13 @@ mode = "referenced"
 disqus = ""
 duoshuo = ""
 hashover = false
+
+[comments.giscus]
+repo = ""
+repo_id = ""
+category = ""
+category_id = ""
+mapping = "pathname"
 
 [analytics]
 google = ""
