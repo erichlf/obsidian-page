@@ -317,6 +317,7 @@ class Site:
             "description": "",
             "keywords": "",
             "creator-info": "obsidian-page",
+            "generator-url": "https://github.com/erichlf/obsidian-page",
             "nav-categories": [
                 {
                     "category-uri": f"/{category.name}/",
