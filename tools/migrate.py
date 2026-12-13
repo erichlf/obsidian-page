@@ -383,12 +383,21 @@ def migrate(vault: Path, repo: Path, ref: str, write: bool) -> dict:
                 continue
             permalink = expand_uri(old.uri, old.date, title)
 
-        added = [
-            date
-            for date in (first_added(repo, str(rel)), first_added(repo, old.path, ref))
-            if date
-        ]
-        updated = min(added) if added else ""
+        if category == "recipes":
+            # The subrepo history does not include the recipes repository's
+            # commits, but each recipe's #+DATE is the day it was added there.
+            match = ISO_DATE_RE.search(old.date or "")
+            updated = match.group(1) if match else ""
+        else:
+            added = [
+                date
+                for date in (
+                    first_added(repo, str(rel)),
+                    first_added(repo, old.path, ref),
+                )
+                if date
+            ]
+            updated = min(added) if added else ""
         has_heading = bool(HEADING_RE.search(body))
         frontmatter["category"] = category
         frontmatter["permalink"] = permalink

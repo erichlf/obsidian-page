@@ -73,7 +73,7 @@ toc: false
 `date` and `updated` accept `YYYY-MM-DD`, optionally followed by a weekday.
 `permalink` is required for existing pages; `obsidian-page new` fills it in
 from the category template. `share` defaults to true. `updated` falls back to
-the file's first git commit.
+the file's last git change.
 
 Markdown is CommonMark rendered with `markdown-it-py`. Obsidian `[[wikilinks]]`,
 `![[embeds]]`, `==highlight==`, `%%comments%%`, callouts, and fenced code are
@@ -187,7 +187,9 @@ so it can be dispatched from the default branch.
 `tools/migrate.py` converts the existing org-syntax vault once. It reads old
 `#+URI` values from the site repository's git history, converts bodies to
 CommonMark, injects `permalink`, `category`, `updated`, `description`,
-`keywords`, and `sort-key`, and repairs malformed YAML tag lines. It is a
+`keywords`, and `sort-key`, and repairs malformed YAML tag lines. Recipe
+`updated` dates are the recipe's own date, which is when it was added to
+`github.com/erichlf/recipes`; other pages use first-add dates. It is a
 development tool and is not used at build time.
 
 ## Tests
