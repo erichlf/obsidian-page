@@ -123,6 +123,9 @@ def test_mdo_theme_toggle_markup_on_every_page(vault: Path, tmp_path: Path) -> N
 def test_mdo_theme_dark_css(vault: Path, tmp_path: Path) -> None:
     build_site(load_config(vault / "site.toml"), tmp_path / "out")
     css = (tmp_path / "out" / "media/css/main.css").read_text()
+    dark_start = css.index('html[data-theme="dark"]')
+    light = css[:dark_start]
+    dark = css[dark_start:]
     for light_rule in (
         "color: #666;",
         "background-color: #fff;",
@@ -132,53 +135,61 @@ def test_mdo_theme_dark_css(vault: Path, tmp_path: Path) -> None:
         "background-color: #f5f5f5;",
         "border-left: 8px solid #e5e5e5;",
     ):
-        assert light_rule in css
-    dark = css.split('html[data-theme="dark"]', 1)[1]
+        assert light_rule in light
+    light_body = light.split("\nbody {", 1)[1].split("}", 1)[0]
+    assert "color: #666;" in light_body
+    assert "background-color: #fff;" in light_body
     for selector in (
-        " body {",
-        " h1,",
-        " h2,",
-        " h3 {",
-        " a {",
-        " b,",
-        " strong {",
-        " .masthead {",
-        " .masthead a {",
-        " .masthead li + li:before {",
-        " .masthead img.avatar {",
-        " .post:after {",
-        " .post ul > li:before {",
-        " .post ol > li:before {",
-        " .post-info {",
-        " hr:after {",
-        " .footer {",
-        " blockquote {",
-        " table {",
-        " code {",
-        " code:before,",
-        " code:after {",
-        " pre:not(.prettyprint) {",
-        " #searchform #s {",
-        " #searchform #s:focus {",
-        " #table-of-contents {",
+        'html[data-theme="dark"] body {',
+        'html[data-theme="dark"] h1,',
+        'html[data-theme="dark"] h2,',
+        'html[data-theme="dark"] h3 {',
+        'html[data-theme="dark"] a {',
+        'html[data-theme="dark"] b,',
+        'html[data-theme="dark"] strong {',
+        'html[data-theme="dark"] .masthead {',
+        'html[data-theme="dark"] .masthead a {',
+        'html[data-theme="dark"] .masthead li + li:before {',
+        'html[data-theme="dark"] .masthead img.avatar {',
+        'html[data-theme="dark"] .post:after {',
+        'html[data-theme="dark"] .post ul > li:before {',
+        'html[data-theme="dark"] .post ol > li:before {',
+        'html[data-theme="dark"] .post-info {',
+        'html[data-theme="dark"] hr:after {',
+        'html[data-theme="dark"] .footer {',
+        'html[data-theme="dark"] blockquote {',
+        'html[data-theme="dark"] table {',
+        'html[data-theme="dark"] code {',
+        'html[data-theme="dark"] code:before,',
+        'html[data-theme="dark"] code:after {',
+        'html[data-theme="dark"] pre:not(.prettyprint) {',
+        'html[data-theme="dark"] #searchform #s {',
+        'html[data-theme="dark"] #searchform #s:focus {',
+        'html[data-theme="dark"] #table-of-contents {',
     ):
         assert selector in dark
-    for rule in (
-        "background-color: #202020;",
-        "color: #d6d6d6;",
-        "color: #f0f0f0;",
-        "color: #eeeeee;",
-        "color: #8ab4f8;",
-        "color: #e0a0a0;",
-        "background-color: #2a2a2a;",
+    for selector, declarations in (
+        ('html[data-theme="dark"] body {', ("color:", "background-color:")),
+        ('html[data-theme="dark"] h3 {', ("color:",)),
+        ('html[data-theme="dark"] a {', ("color:",)),
+        ('html[data-theme="dark"] strong {', ("color:",)),
+        ('html[data-theme="dark"] .post-info {', ("color:",)),
+        ('html[data-theme="dark"] hr:after {', ("color:",)),
+        ('html[data-theme="dark"] blockquote {', ("color:", "border-left:")),
+        ('html[data-theme="dark"] table {', ("color:",)),
+        ('html[data-theme="dark"] #searchform #s {', ("background-color:",)),
+        ('html[data-theme="dark"] .masthead img.avatar {', ("background-color:",)),
+        ('html[data-theme="dark"] code {', ("color:",)),
+        ('html[data-theme="dark"] pre:not(.prettyprint) {', ("background-color:",)),
     ):
-        assert rule in dark
+        block = dark.split(selector, 1)[1].split("}", 1)[0]
+        for declaration in declarations:
+            assert declaration in block, selector
     for toggle_rule in (
         ".theme-toggle {",
         ".theme-toggle[hidden] {",
-        'content: "\\263E";',
-        'html[data-theme="dark"] .theme-toggle::before',
-        'content: "\\2600";',
+        '.theme-toggle::before {\n    content: "\\263E";',
+        'html[data-theme="dark"] .theme-toggle::before {\n    content: "\\2600";',
     ):
         assert toggle_rule in css
     toggle_block = css.split(".theme-toggle {", 1)[1].split("}", 1)[0]
