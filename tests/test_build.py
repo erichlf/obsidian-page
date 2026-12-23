@@ -181,3 +181,6 @@ def test_mdo_theme_dark_css(vault: Path, tmp_path: Path) -> None:
         'content: "\\2600";',
     ):
         assert toggle_rule in css
+    toggle_block = css.split(".theme-toggle {", 1)[1].split("}", 1)[0]
+    for size_rule in ("width: 36px;", "height: 36px;", "font-size: 16px;"):
+        assert size_rule in toggle_block
