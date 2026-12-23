@@ -129,6 +129,10 @@ category_index = false
 slug), and `%f` (file name). The bundled themes are `emacs_love`, `kactus`,
 `kd_mdo`, `mdo`, `obsidian`, `phaer`, and `wy`.
 
+The `mdo` theme has a light/dark toggle fixed in the bottom-right corner. It
+defaults to light, stores the visitor's choice in the browser, and needs no
+rebuild.
+
 ### Comments
 
 The `mdo`, `kd_mdo`, `obsidian`, `kactus`, and `emacs_love` themes support

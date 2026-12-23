@@ -359,6 +359,140 @@ table th.right, table td.right {
     display: inline;
 }
 
+/* Dark theme
+   -------------------------------------------------- */
+
+html[data-theme="dark"] body {
+    color: #d6d6d6;
+    background-color: #202020;
+}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3 {
+    color: #f0f0f0;
+}
+html[data-theme="dark"] h1:before,
+html[data-theme="dark"] h2:before,
+html[data-theme="dark"] h3:before {
+    color: #555;
+}
+html[data-theme="dark"] b,
+html[data-theme="dark"] strong {
+    color: #eeeeee;
+}
+html[data-theme="dark"] hr:after {
+    color: #444;
+}
+html[data-theme="dark"] code {
+    color: #e0a0a0;
+}
+html[data-theme="dark"] code:before,
+html[data-theme="dark"] code:after {
+    color: #777;
+}
+html[data-theme="dark"] pre:not(.prettyprint) {
+    background-color: #2a2a2a;
+}
+html[data-theme="dark"] blockquote {
+    color: #aaaaaa;
+    border-left: 8px solid #444;
+}
+html[data-theme="dark"] a {
+    color: #8ab4f8;
+}
+html[data-theme="dark"] table {
+    color: #d6d6d6;
+}
+html[data-theme="dark"] table td,
+html[data-theme="dark"] table th {
+    border-color: #444;
+}
+html[data-theme="dark"] .masthead {
+    color: #aaaaaa;
+}
+html[data-theme="dark"] .masthead:after {
+    color: #444;
+}
+html[data-theme="dark"] .masthead a {
+    color: #d6d6d6;
+}
+html[data-theme="dark"] .masthead li + li:before {
+    color: #444;
+}
+html[data-theme="dark"] #searchform #s {
+    color: #d6d6d6;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+}
+html[data-theme="dark"] #searchform #s:focus {
+    background-color: #333;
+}
+html[data-theme="dark"] .masthead img.avatar {
+    background-color: #202020;
+}
+html[data-theme="dark"] .post:after {
+    color: #444;
+}
+html[data-theme="dark"] .post ul > li:before {
+    color: #666;
+}
+html[data-theme="dark"] .post ol > li:before {
+    color: #666;
+}
+html[data-theme="dark"] .post-info {
+    color: #aaaaaa;
+}
+html[data-theme="dark"] .post-meta:after {
+    color: #444;
+}
+html[data-theme="dark"] #table-of-contents {
+    border: 1px solid #444;
+    -webkit-box-shadow: 0 0 1em #000000;
+    -moz-box-shadow: 0 0 1em #000000;
+}
+html[data-theme="dark"] #table-of-contents ul>:first-child {
+    color: #8ab4f8;
+}
+html[data-theme="dark"] .footer {
+    color: #aaaaaa;
+}
+
+/* Theme toggle
+   -------------------------------------------------- */
+
+.theme-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #333;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+.theme-toggle[hidden] {
+    display: none;
+}
+.theme-toggle::before {
+    content: "\263E";
+}
+html[data-theme="dark"] .theme-toggle {
+    border: 1px solid #444;
+    background-color: #2a2a2a;
+    color: #d6d6d6;
+}
+html[data-theme="dark"] .theme-toggle::before {
+    content: "\2600";
+}
+
 /* Responsive
    -------------------------------------------------- */
 

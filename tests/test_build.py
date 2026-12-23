@@ -249,3 +249,147 @@ def test_obsidian_theme_build(vault: Path, tmp_path: Path) -> None:
     assert 'data-theme="preferred_color_scheme"' in post_giscus
     assert "https://static.duoshuo.com/embed.js" in post_giscus
     assert "http://static.duoshuo.com" not in post_giscus
+
+
+def test_mdo_theme_toggle_markup_on_every_page(vault: Path, tmp_path: Path) -> None:
+    files = build_site(load_config(vault / "site.toml"), tmp_path / "out")
+    assert "media/js/theme-toggle.js" in files
+    button = (
+        '<button type="button" class="theme-toggle" hidden '
+        'aria-label="Toggle dark mode" aria-pressed="false"></button>'
+    )
+    pages = (
+        "blog/2021/02/03/hello-world/index.html",
+        "index.html",
+        "about/index.html",
+        "blog/index.html",
+        "tags/vegan/index.html",
+        "tags/index.html",
+    )
+    for name in pages:
+        html = files[name]
+        assert isinstance(html, str)
+        assert button in html, name
+        assert '<script src="/media/js/theme-toggle.js"></script>' in html, name
+        assert 'localStorage.getItem("mdo-theme")' in html, name
+        assert (
+            'document.documentElement.setAttribute("data-theme", stored);' in html
+        ), name
+        assert "prefers-color-scheme" not in html, name
+    js = (tmp_path / "out" / "media/js/theme-toggle.js").read_text()
+    for listener_rule in (
+        'window.addEventListener("storage"',
+        'event.key !== "mdo-theme"',
+        'event.newValue !== "dark" && event.newValue !== "light"',
+        'document.documentElement.setAttribute("data-theme", event.newValue);',
+    ):
+        assert listener_rule in js
+    for guard_rule in (
+        """'script[src="https://giscus.app/client.js"]'""",
+        'configured !== "preferred_color_scheme"',
+        'configured !== "light"',
+        'configured !== "dark"',
+    ):
+        assert guard_rule in js
+
+
+def test_mdo_custom_giscus_theme_is_left_alone(vault: Path, tmp_path: Path) -> None:
+    config_path = vault / "site.toml"
+    config_path.write_text(
+        config_path.read_text()
+        + '\n[comments.giscus]\n'
+        'repo = "erichlf/erichlf.github.io"\n'
+        'repo_id = "R_123"\n'
+        'category = "Announcements"\n'
+        'category_id = "DIC_123"\n'
+        'theme = "gruvbox"\n'
+    )
+    files = build_site(load_config(config_path), tmp_path / "out")
+    html = files["blog/2021/02/03/hello-world/index.html"]
+    assert isinstance(html, str)
+    assert 'data-theme="gruvbox"' in html
+    js = (tmp_path / "out" / "media/js/theme-toggle.js").read_text()
+    assert """'script[src="https://giscus.app/client.js"]'""" in js
+    for allowed_theme in (
+        'configured !== "preferred_color_scheme"',
+        'configured !== "light"',
+        'configured !== "dark"',
+    ):
+        assert allowed_theme in js
+
+
+def test_mdo_theme_dark_css(vault: Path, tmp_path: Path) -> None:
+    build_site(load_config(vault / "site.toml"), tmp_path / "out")
+    css = (tmp_path / "out" / "media/css/main.css").read_text()
+    dark_start = css.index('html[data-theme="dark"]')
+    light = css[:dark_start]
+    dark = css[dark_start:]
+    for light_rule in (
+        "color: #666;",
+        "background-color: #fff;",
+        "color: #111;",
+        "color: #ccc;",
+        "color: #d14;",
+        "background-color: #f5f5f5;",
+        "border-left: 8px solid #e5e5e5;",
+    ):
+        assert light_rule in light
+    light_body = light.split("\nbody {", 1)[1].split("}", 1)[0]
+    assert "color: #666;" in light_body
+    assert "background-color: #fff;" in light_body
+    for selector in (
+        'html[data-theme="dark"] body {',
+        'html[data-theme="dark"] h1,',
+        'html[data-theme="dark"] h2,',
+        'html[data-theme="dark"] h3 {',
+        'html[data-theme="dark"] a {',
+        'html[data-theme="dark"] b,',
+        'html[data-theme="dark"] strong {',
+        'html[data-theme="dark"] .masthead {',
+        'html[data-theme="dark"] .masthead a {',
+        'html[data-theme="dark"] .masthead li + li:before {',
+        'html[data-theme="dark"] .masthead img.avatar {',
+        'html[data-theme="dark"] .post:after {',
+        'html[data-theme="dark"] .post ul > li:before {',
+        'html[data-theme="dark"] .post ol > li:before {',
+        'html[data-theme="dark"] .post-info {',
+        'html[data-theme="dark"] hr:after {',
+        'html[data-theme="dark"] .footer {',
+        'html[data-theme="dark"] blockquote {',
+        'html[data-theme="dark"] table {',
+        'html[data-theme="dark"] code {',
+        'html[data-theme="dark"] code:before,',
+        'html[data-theme="dark"] code:after {',
+        'html[data-theme="dark"] pre:not(.prettyprint) {',
+        'html[data-theme="dark"] #searchform #s {',
+        'html[data-theme="dark"] #searchform #s:focus {',
+        'html[data-theme="dark"] #table-of-contents {',
+    ):
+        assert selector in dark
+    for selector, declarations in (
+        ('html[data-theme="dark"] body {', ("color:", "background-color:")),
+        ('html[data-theme="dark"] h3 {', ("color:",)),
+        ('html[data-theme="dark"] a {', ("color:",)),
+        ('html[data-theme="dark"] strong {', ("color:",)),
+        ('html[data-theme="dark"] .post-info {', ("color:",)),
+        ('html[data-theme="dark"] hr:after {', ("color:",)),
+        ('html[data-theme="dark"] blockquote {', ("color:", "border-left:")),
+        ('html[data-theme="dark"] table {', ("color:",)),
+        ('html[data-theme="dark"] #searchform #s {', ("background-color:",)),
+        ('html[data-theme="dark"] .masthead img.avatar {', ("background-color:",)),
+        ('html[data-theme="dark"] code {', ("color:",)),
+        ('html[data-theme="dark"] pre:not(.prettyprint) {', ("background-color:",)),
+    ):
+        block = dark.split(selector, 1)[1].split("}", 1)[0]
+        for declaration in declarations:
+            assert declaration in block, selector
+    for toggle_rule in (
+        ".theme-toggle {",
+        ".theme-toggle[hidden] {",
+        '.theme-toggle::before {\n    content: "\\263E";',
+        'html[data-theme="dark"] .theme-toggle::before {\n    content: "\\2600";',
+    ):
+        assert toggle_rule in css
+    toggle_block = css.split(".theme-toggle {", 1)[1].split("}", 1)[0]
+    for size_rule in ("width: 36px;", "height: 36px;", "font-size: 16px;"):
+        assert size_rule in toggle_block
