@@ -127,13 +127,13 @@ category_index = false
 
 `uri_template` tokens are `%y` (four-digit year), `%m`, `%d`, `%t` (title
 slug), and `%f` (file name). The bundled themes are `emacs_love`, `kactus`,
-`kd_mdo`, `mdo`, `phaer`, and `wy`.
+`kd_mdo`, `mdo`, `obsidian`, `phaer`, and `wy`.
 
 ### Comments
 
-The `mdo`, `kd_mdo`, `kactus`, and `emacs_love` themes support Disqus and
-[giscus](https://giscus.app). Leave `disqus` empty to disable it. For giscus,
-enable Discussions on the repository and install the
+The `mdo`, `kd_mdo`, `obsidian`, `kactus`, and `emacs_love` themes support
+Disqus and [giscus](https://giscus.app). Leave `disqus` empty to disable it.
+For giscus, enable Discussions on the repository and install the
 [giscus app](https://github.com/apps/giscus), then add:
 
 ```toml
