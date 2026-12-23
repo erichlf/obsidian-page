@@ -49,4 +49,15 @@
       syncGiscus(currentTheme());
     }
   });
+
+  window.addEventListener("storage", function (event) {
+    if (
+      event.key !== "obsidian-theme" ||
+      (event.newValue !== "dark" && event.newValue !== "light")
+    ) {
+      return;
+    }
+    document.documentElement.setAttribute("data-theme", event.newValue);
+    updateButton();
+  });
 })();

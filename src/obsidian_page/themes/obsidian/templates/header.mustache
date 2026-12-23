@@ -1,6 +1,7 @@
   <head>
     <title>{{page-title}}</title>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="{{author}}" />
     {{#description}}
     <meta name="description" content="{{description}}" />
@@ -11,18 +12,33 @@
     <link rel="stylesheet" href="/media/css/main.css" type="text/css">
     <script>
       (function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem("obsidian-theme");
-        } catch (e) {}
-        if (stored !== "dark" && stored !== "light") {
-          stored =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
+        function storedTheme() {
+          try {
+            var stored = localStorage.getItem("obsidian-theme");
+            if (stored === "dark" || stored === "light") {
+              return stored;
+            }
+          } catch (e) {}
+          return null;
         }
-        document.documentElement.setAttribute("data-theme", stored);
+        var query =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)");
+        function applyTheme() {
+          var theme = storedTheme();
+          if (!theme) {
+            theme = query && query.matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        applyTheme();
+        if (query) {
+          if (query.addEventListener) {
+            query.addEventListener("change", applyTheme);
+          } else if (query.addListener) {
+            query.addListener(applyTheme);
+          }
+        }
       })();
     </script>
   </head>

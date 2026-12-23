@@ -125,6 +125,13 @@ def test_obsidian_theme_build(vault: Path, tmp_path: Path) -> None:
         assert isinstance(html, str)
         assert "localStorage" in html
         assert "data-theme" in html
+        assert 'localStorage.getItem("obsidian-theme")' in html
+        assert 'setAttribute("data-theme"' in html
+        assert (
+            '<meta name="viewport" content="width=device-width, initial-scale=1"'
+            in html
+        )
+        assert 'addEventListener("change"' in html
         assert toggle_button in html
         assert '<script src="/media/js/theme-toggle.js"></script>' in html
         assert "/media/js/main.js" not in html
@@ -208,8 +215,15 @@ def test_obsidian_theme_build(vault: Path, tmp_path: Path) -> None:
         "localStorage",
         "obsidian-theme",
         "try",
+        'addEventListener("storage"',
+        "event.key",
+        "event.newValue",
     ):
         assert token in js, token
+    storage = js.index('addEventListener("storage"')
+    assert 'setAttribute("data-theme"' in js[storage:]
+    assert "updateButton()" in js[storage:]
+    assert 'localStorage.setItem("obsidian-theme"' in js
 
     again = build_site(load_config(config_path), tmp_path / "again")
     assert set(again) == set(files)
@@ -220,7 +234,9 @@ def test_obsidian_theme_build(vault: Path, tmp_path: Path) -> None:
 
     config_path.write_text(
         config_path.read_text()
-        + '\n[comments.giscus]\n'
+        + '\n[comments]\n'
+        'duoshuo = "test"\n'
+        '\n[comments.giscus]\n'
         'repo = "erichlf/erichlf.github.io"\n'
         'repo_id = "R_123"\n'
         'category = "Announcements"\n'
@@ -231,3 +247,5 @@ def test_obsidian_theme_build(vault: Path, tmp_path: Path) -> None:
     assert isinstance(post_giscus, str)
     assert 'src="https://giscus.app/client.js"' in post_giscus
     assert 'data-theme="preferred_color_scheme"' in post_giscus
+    assert "https://static.duoshuo.com/embed.js" in post_giscus
+    assert "http://static.duoshuo.com" not in post_giscus
