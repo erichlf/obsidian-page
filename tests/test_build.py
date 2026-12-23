@@ -116,8 +116,50 @@ def test_mdo_theme_toggle_markup_on_every_page(vault: Path, tmp_path: Path) -> N
         assert button in html, name
         assert '<script src="/media/js/theme-toggle.js"></script>' in html, name
         assert 'localStorage.getItem("mdo-theme")' in html, name
-        assert 'setAttribute("data-theme"' in html, name
+        assert (
+            'document.documentElement.setAttribute("data-theme", stored);' in html
+        ), name
         assert "prefers-color-scheme" not in html, name
+    js = (tmp_path / "out" / "media/js/theme-toggle.js").read_text()
+    for listener_rule in (
+        'window.addEventListener("storage"',
+        'event.key !== "mdo-theme"',
+        'event.newValue !== "dark" && event.newValue !== "light"',
+        'document.documentElement.setAttribute("data-theme", event.newValue);',
+    ):
+        assert listener_rule in js
+    for guard_rule in (
+        """'script[src="https://giscus.app/client.js"]'""",
+        'configured !== "preferred_color_scheme"',
+        'configured !== "light"',
+        'configured !== "dark"',
+    ):
+        assert guard_rule in js
+
+
+def test_mdo_custom_giscus_theme_is_left_alone(vault: Path, tmp_path: Path) -> None:
+    config_path = vault / "site.toml"
+    config_path.write_text(
+        config_path.read_text()
+        + '\n[comments.giscus]\n'
+        'repo = "erichlf/erichlf.github.io"\n'
+        'repo_id = "R_123"\n'
+        'category = "Announcements"\n'
+        'category_id = "DIC_123"\n'
+        'theme = "gruvbox"\n'
+    )
+    files = build_site(load_config(config_path), tmp_path / "out")
+    html = files["blog/2021/02/03/hello-world/index.html"]
+    assert isinstance(html, str)
+    assert 'data-theme="gruvbox"' in html
+    js = (tmp_path / "out" / "media/js/theme-toggle.js").read_text()
+    assert """'script[src="https://giscus.app/client.js"]'""" in js
+    for allowed_theme in (
+        'configured !== "preferred_color_scheme"',
+        'configured !== "light"',
+        'configured !== "dark"',
+    ):
+        assert allowed_theme in js
 
 
 def test_mdo_theme_dark_css(vault: Path, tmp_path: Path) -> None:
