@@ -93,3 +93,91 @@ def test_giscus_renders_in_mdo_footer(vault: Path, tmp_path: Path) -> None:
     assert 'data-strict="1"' in html
     assert 'data-reactions-enabled="0"' in html
     assert 'data-theme="preferred_color_scheme"' in html
+
+
+def test_mdo_theme_toggle_markup_on_every_page(vault: Path, tmp_path: Path) -> None:
+    files = build_site(load_config(vault / "site.toml"), tmp_path / "out")
+    assert "media/js/theme-toggle.js" in files
+    button = (
+        '<button type="button" class="theme-toggle" hidden '
+        'aria-label="Toggle dark mode" aria-pressed="false"></button>'
+    )
+    pages = (
+        "blog/2021/02/03/hello-world/index.html",
+        "index.html",
+        "about/index.html",
+        "blog/index.html",
+        "tags/vegan/index.html",
+        "tags/index.html",
+    )
+    for name in pages:
+        html = files[name]
+        assert isinstance(html, str)
+        assert button in html, name
+        assert '<script src="/media/js/theme-toggle.js"></script>' in html, name
+        assert 'localStorage.getItem("mdo-theme")' in html, name
+        assert 'setAttribute("data-theme"' in html, name
+        assert "prefers-color-scheme" not in html, name
+
+
+def test_mdo_theme_dark_css(vault: Path, tmp_path: Path) -> None:
+    build_site(load_config(vault / "site.toml"), tmp_path / "out")
+    css = (tmp_path / "out" / "media/css/main.css").read_text()
+    for light_rule in (
+        "color: #666;",
+        "background-color: #fff;",
+        "color: #111;",
+        "color: #ccc;",
+        "color: #d14;",
+        "background-color: #f5f5f5;",
+        "border-left: 8px solid #e5e5e5;",
+    ):
+        assert light_rule in css
+    dark = css.split('html[data-theme="dark"]', 1)[1]
+    for selector in (
+        " body {",
+        " h1,",
+        " h2,",
+        " h3 {",
+        " a {",
+        " b,",
+        " strong {",
+        " .masthead {",
+        " .masthead a {",
+        " .masthead li + li:before {",
+        " .masthead img.avatar {",
+        " .post:after {",
+        " .post ul > li:before {",
+        " .post ol > li:before {",
+        " .post-info {",
+        " hr:after {",
+        " .footer {",
+        " blockquote {",
+        " table {",
+        " code {",
+        " code:before,",
+        " code:after {",
+        " pre:not(.prettyprint) {",
+        " #searchform #s {",
+        " #searchform #s:focus {",
+        " #table-of-contents {",
+    ):
+        assert selector in dark
+    for rule in (
+        "background-color: #202020;",
+        "color: #d6d6d6;",
+        "color: #f0f0f0;",
+        "color: #eeeeee;",
+        "color: #8ab4f8;",
+        "color: #e0a0a0;",
+        "background-color: #2a2a2a;",
+    ):
+        assert rule in dark
+    for toggle_rule in (
+        ".theme-toggle {",
+        ".theme-toggle[hidden] {",
+        'content: "\\263E";',
+        'html[data-theme="dark"] .theme-toggle::before',
+        'content: "\\2600";',
+    ):
+        assert toggle_rule in css
